@@ -1,0 +1,67 @@
+spring:
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: create
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    generate-ddl: false
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+  sql:
+    init:
+      platform: postgres
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:base}
+    username: ${DB_USERNAME:base}
+    password: ${DB_PASSWORD:base1!}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: ${MAX_CONNECTION_POOL_SIZE:5}
+  main:
+    banner-mode: off
+
+security:
+  swagger:
+    username: ${SWAGGER_USERNAME:base} # Swagger User ID
+    password: ${SWAGGER_PASSWORD:base} # Swagger User Password
+  # Security 필터를 제외할 URI 목록
+  security-ignore-uris:
+    - "/app/auths"
+    - "/app/auths/renewal"
+    - "/app/users"
+
+http-logging:
+  enabled-logging: true
+  exclude-uris:
+    - "/app/auths"
+    - "/app/auths/renewal"
+    - "/app/users"
+    - "/api-docs/**"
+    - "/swagger-ui/**"
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    groups-order: DESC
+    operationsSorter: method
+    disable-swagger-default-url: true
+    display-request-duration: true
+  api-docs:
+    path: /api-docs
+  show-actuator: true
+  default-consumes-media-type: application/json
+  default-produces-media-type: application/json
+
+jwt:
+  user:
+    access-secret-key: ${USER_ACCESS_JWT_SECRET_KEY:XQps1Z-UpfNWSs9dWQ4oxkH2fbPjI01-Qh1XbTWl3TM}
+    refresh-secret-key: ${USER_REFRESH_JWT_SECRET_KEY:-t-BZxQSbYKb2xiKqcb3Ryw6X5keGSa96v2xzYpIUoc-A4PRsiSD0}
+    access-token-expired-minutes: ${USER_ACCESS_TOKEN_EXPIRED_MINUTES:60}
+    refresh-token-expired-minutes: ${USER_REFRESH_TOKEN_EXPIRED_MINUTES:1440}
+
+server:
+  port: 8080
+  address: 0.0.0.0

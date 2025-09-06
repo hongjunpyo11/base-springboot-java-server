@@ -1,0 +1,40 @@
+networks:
+  base-network:
+    driver: bridge
+
+services:
+  database:
+    image: postgres:16
+    container_name: base-database
+    ports:
+      - "5433:5432"
+    environment:
+      - TZ=Asia/Seoul
+      - POSTGRES_DB=base
+      - POSTGRES_USER=base
+      - POSTGRES_PASSWORD=base1!
+    restart: always
+    networks:
+      - base-network
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - BUILD_ENV=local
+        - PORT=8080
+        - TZ=Asia/Seoul
+    environment:
+      - DB_HOST=base-database
+      - DB_PORT=5432
+      - DB_NAME=base
+      - DB_USERNAME=base
+      - DB_PASSWORD=base1!
+      - MAX_CONNECTION_POOL_SIZE=2
+    container_name: base-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+    networks:
+      - base-network
